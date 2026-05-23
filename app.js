@@ -17,16 +17,55 @@ import {
 } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
 
 // --- CONFIGURAÇÃO DO FIREBASE ---
-// Insira suas credenciais do Firebase Console abaixo
+// Carrega as configurações dinamicamente a partir do arquivo .env
+async function loadEnv() {
+    try {
+        const response = await fetch('.env');
+        if (!response.ok) {
+            throw new Error("Não foi possível carregar o arquivo .env");
+        }
+        const text = await response.text();
+        const env = {};
+
+        // Divide o arquivo por linhas e extrai as chaves/valores
+        const lines = text.split(/\r?\n/);
+        for (let line of lines) {
+            line = line.trim();
+            if (!line || line.startsWith('#')) continue;
+
+            const index = line.indexOf('=');
+            if (index !== -1) {
+                const key = line.slice(0, index).trim();
+                let value = line.slice(index + 1).trim();
+
+                // Remove aspas simples ou duplas ao redor do valor, se houver
+                if ((value.startsWith('"') && value.endsWith('"')) ||
+                    (value.startsWith("'") && value.endsWith("'"))) {
+                    value = value.slice(1, -1);
+                }
+
+                env[key] = value;
+            }
+        }
+        return env;
+    } catch (error) {
+        console.error("Erro ao carregar configurações do .env:", error);
+        return {};
+    }
+}
+
+const env = await loadEnv();
+
 const firebaseConfig = {
-    apiKey: "AIzaSyCx_zj_XRToji7p-j-ot-rJ_p11MUA6vws",
-    authDomain: "senai-firebase-gemini-20260516.firebaseapp.com",
-    projectId: "senai-firebase-gemini-20260516",
-    storageBucket: "senai-firebase-gemini-20260516.firebasestorage.app",
-    messagingSenderId: "932897971263",
-    appId: "1:932897971263:web:5368d1b292b69012dd2c8a",
-    measurementId: "G-H3R9R30WTL"
+    apiKey: env.API_KEY || "",
+    authDomain: env.AUTH_DOMAIN || "",
+    projectId: env.PROJECT_ID || "",
+    storageBucket: env.STORAGE_BUCKET || "",
+    messagingSenderId: env.MESSAGING_SENDER_ID || "",
+    appId: env.APP_ID || "",
+    measurementId: env.MEASUREMENT_ID || ""
 };
+
 
 // Inicialização
 const app = initializeApp(firebaseConfig);
