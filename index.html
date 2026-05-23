@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskkel | Tarefas & Anotações Premium</title>
+    <meta name="description"
+        content="Taskkel - Gerenciador de tarefas e anotações com interface moderna, Markdown e sincronização em tempo real.">
+
+    <!-- Google Fonts: Outfit + JetBrains Mono para blocos de código -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-layer-group"></i>
+                <h1>Taskkel</h1>
+            </div>
+            <p class="subtitle">Organize sua rotina com elegância</p>
+        </header>
+
+        <!-- Navegação por Abas -->
+        <nav class="tabs-nav" id="tabs-nav">
+            <button class="tab-btn active" data-tab="tasks" id="tab-btn-tasks">
+                <i class="fas fa-check-circle"></i>
+                <span>Tarefas</span>
+            </button>
+            <button class="tab-btn" data-tab="notes" id="tab-btn-notes">
+                <i class="fas fa-sticky-note"></i>
+                <span>Anotações</span>
+            </button>
+            <div class="tab-indicator" id="tab-indicator"></div>
+        </nav>
+
+        <main>
+            <!-- === ABA: TAREFAS === -->
+            <section class="tab-content active" id="tab-tasks">
+                <section class="input-section">
+                    <form id="task-form">
+                        <div class="input-group">
+                            <input type="text" id="task-input" placeholder="O que você precisa fazer hoje?" required
+                                autocomplete="off">
+                            <button type="submit" id="add-btn">
+                                <i class="fas fa-plus"></i>
+                                <span>Adicionar</span>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="tasks-section">
+                    <div class="stats">
+                        <span id="pending-count">0 pendentes</span>
+                        <button id="clear-completed" class="text-btn">Limpar concluídas</button>
+                    </div>
+
+                    <ul id="task-list">
+                        <!-- Tarefas serão renderizadas aqui -->
+                        <div class="loader" id="loader">
+                            <div class="spinner"></div>
+                            <p>Carregando tarefas...</p>
+                        </div>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- === ABA: ANOTAÇÕES (Lista) === -->
+            <section class="tab-content" id="tab-notes">
+                <div class="notes-view" id="notes-list-view">
+                    <div class="notes-header">
+                        <span id="notes-count">0 anotações</span>
+                        <button class="btn-primary-sm" id="new-note-btn">
+                            <i class="fas fa-plus"></i>
+                            <span>Nova Nota</span>
+                        </button>
+                    </div>
+
+                    <div class="notes-list" id="notes-list">
+                        <div class="loader" id="notes-loader">
+                            <div class="spinner"></div>
+                            <p>Carregando anotações...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Taskkel. Powered by Firebase.</p>
+        </footer>
+    </div>
+
+    <!-- === EDITOR FULLSCREEN OVERLAY (fora do app-container) === -->
+    <div class="editor-overlay" id="notes-editor-view">
+        <div class="editor-container">
+            <div class="editor-toolbar">
+                <button class="icon-btn" id="editor-back-btn" title="Voltar à lista">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="editor-mode-toggle">
+                    <button class="mode-btn active" id="mode-edit-btn" title="Editar">
+                        <i class="fas fa-pen"></i>
+                        <span>Editar</span>
+                    </button>
+                    <button class="mode-btn" id="mode-preview-btn" title="Visualizar">
+                        <i class="fas fa-eye"></i>
+                        <span>Visualizar</span>
+                    </button>
+                </div>
+                <div class="editor-actions">
+                    <span class="save-status" id="save-status">
+                        <i class="fas fa-cloud-arrow-up"></i>
+                        <span>Salvo</span>
+                    </span>
+                    <button class="icon-btn danger-icon-btn" id="editor-delete-btn" title="Excluir nota">
+                        <i class="fas fa-trash-can"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="editor-body">
+                <input type="text" class="note-title-input" id="note-title-input"
+                    placeholder="Título da anotação..." autocomplete="off">
+
+                <!-- Modo Edição -->
+                <div class="editor-pane" id="editor-edit-pane">
+                    <textarea class="note-content-input" id="note-content-input"
+                        placeholder="Comece a escrever..."></textarea>
+                </div>
+
+                <!-- Modo Visualização (Markdown renderizado) -->
+                <div class="editor-pane hidden" id="editor-preview-pane">
+                    <div class="markdown-body" id="markdown-preview"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marked.js — Parser de Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Firebase SDK Modular (v9+) -->
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
